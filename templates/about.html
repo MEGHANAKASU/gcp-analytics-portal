@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — GCP Analytics Portal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ticker-wrap">
+        <div class="ticker">
+            👩‍💻 Meghana Kasu | Visualization Analyst S1 | Mphasis &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            🛠️ Python • BigQuery • Cloud Data Fusion • Airflow • Tableau • Looker Studio &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            📊 2 End-to-End GCP Projects — Fraud Detection + PII Masking &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            🎓 Masters in Analytics — University of Bridgeport
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">📊 GCP Analytics Portal</div>
+        <div class="nav-links">
+            <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/fraud" class="nav-link">🔍 Fraud Analytics <span class="nav-badge">13</span></a>
+            <a href="/employees" class="nav-link">👥 HR Analytics</a>
+            <a href="/pipeline" class="nav-link">⚙️ Pipeline Status</a>
+            <a href="/about" class="nav-link active">👤 About</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>👤 About This Portal</h1>
+        <p>GCP Data Engineering Portfolio — Built with Python, Flask and Google Cloud Platform</p>
+    </div>
+
+    <div class="container">
+
+        <!-- ABOUT CARD -->
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-avatar">👩‍💻</div>
+                <div class="about-info">
+                    <h2>Meghana Kasu</h2>
+                    <p class="about-role">Visualization Analyst S1 — Mphasis</p>
+                    
+                    <div class="about-links">
+                        <a href="https://github.com/MEGHANAKASU" target="_blank" class="about-link">🐙 GitHub</a>
+                        <a href="https://github.com/MEGHANAKASU/schwab-fraud-analytics-pipeline" target="_blank" class="about-link">🔍 Schwab Project</a>
+                        <a href="https://github.com/MEGHANAKASU/employee-etl-masking-pipeline" target="_blank" class="about-link">👥 Employee Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SKILLS -->
+        <h2 class="section-title">🛠️ Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <div class="skill-cat-title">☁️ Cloud & Data Engineering</div>
+                <div class="skill-tags">
+                    <span class="skill-tag skill-gcp">Google Cloud Platform</span>
+                    <span class="skill-tag skill-gcp">BigQuery</span>
+                    <span class="skill-tag skill-gcp">Cloud Data Fusion</span>
+                    <span class="skill-tag skill-gcp">Google Cloud Storage</span>
+                    <span class="skill-tag skill-gcp">Dataflow</span>
+                    <span class="skill-tag skill-gcp">Cloud Composer</span>
+                    <span class="skill-tag skill-azure">Microsoft Azure</span>
+                    <span class="skill-tag skill-azure">SAP HANA</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <div class="skill-cat-title">🐍 Programming & ETL</div>
+                <div class="skill-tags">
+                    <span class="skill-tag skill-code">Python</span>
+                    <span class="skill-tag skill-code">SQL</span>
+                    <span class="skill-tag skill-code">Flask</span>
+                    <span class="skill-tag skill-code">Pandas</span>
+                    <span class="skill-tag skill-code">Apache Airflow</span>
+                    <span class="skill-tag skill-code">ETL Pipeline Design</span>
+                    <span class="skill-tag skill-code">Data Quality Checks</span>
+                    <span class="skill-tag skill-code">PII Masking</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <div class="skill-cat-title">📊 Visualization & BI</div>
+                <div class="skill-tags">
+                    <span class="skill-tag skill-viz">Tableau</span>
+                    <span class="skill-tag skill-viz">Power BI</span>
+                    <span class="skill-tag skill-viz">Looker Studio</span>
+                    <span class="skill-tag skill-viz">KPI Dashboard Design</span>
+                    <span class="skill-tag skill-viz">Star Schema</span>
+                    <span class="skill-tag skill-viz">Data Modeling</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <h2 class="section-title">📁 Projects Built</h2>
+        <div class="project-detail-grid">
+            <div class="project-detail-card fraud-card">
+                <div class="project-detail-header">
+                    <span class="project-detail-icon">🔍</span>
+                    <div>
+                        <div class="project-detail-title">Schwab Fraud Analytics Pipeline</div>
+                        <div class="project-detail-sub">Python • BigQuery • Airflow • Tableau</div>
+                    </div>
+                </div>
+                <div class="project-detail-body">
+                    <div class="project-detail-item">✅ 3 fraud patterns — Velocity Fraud, Geographic Anomaly, Amount Anomaly</div>
+                    <div class="project-detail-item">✅ 5 DQ checks — NULL, Uniqueness, Range, Validity, Freshness</div>
+                    <div class="project-detail-item">✅ Dead Letter Queue — 10 duplicate records caught and routed</div>
+                    <div class="project-detail-item">✅ BigQuery Star Schema — fact + 3 dimension tables</div>
+                    <div class="project-detail-item">✅ Airflow DAG — 5 tasks scheduled daily at 6AM</div>
+                    <div class="project-detail-item">✅ Tableau dashboard — 5 charts + KPI tiles + channel filter</div>
+                    <div class="project-detail-item">✅ 201 transactions processed — 26 flagged — $6.3M fraud amount</div>
+                </div>
+                <a href="https://github.com/MEGHANAKASU/schwab-fraud-analytics-pipeline" target="_blank" class="card-btn fraud-btn" style="margin-top:16px">View on GitHub →</a>
+            </div>
+
+            <div class="project-detail-card employee-card">
+                <div class="project-detail-header">
+                    <span class="project-detail-icon">👥</span>
+                    <div>
+                        <div class="project-detail-title">Employee ETL Masking Pipeline</div>
+                        <div class="project-detail-sub">Cloud Data Fusion • GCS • Wrangler • Looker Studio</div>
+                    </div>
+                </div>
+                <div class="project-detail-body">
+                    <div class="project-detail-item">✅ 200 employees generated using Python Faker library</div>
+                    <div class="project-detail-item">✅ Uploaded to GCS bucket — gs://employee-etl-bucket-meghana-2</div>
+                    <div class="project-detail-item">✅ Cloud Data Fusion Wrangler — 7 masking directives applied</div>
+                    <div class="project-detail-item">✅ SSN masked — last 4 digits visible (xxxxxxx####)</div>
+                    <div class="project-detail-item">✅ Email, Phone, Salary, DOB — all masked with different patterns</div>
+                    <div class="project-detail-item">✅ BigQuery — 200 rows loaded, all PII protected</div>
+                    <div class="project-detail-item">✅ Looker Studio — 5 charts + 2 filters dashboard</div>
+                </div>
+                <a href="https://github.com/MEGHANAKASU/employee-etl-masking-pipeline" target="_blank" class="card-btn employee-btn" style="margin-top:16px">View on GitHub →</a>
+            </div>
+        </div>
+
+        <!-- WHAT I LEARNED -->
+        <h2 class="section-title">🎓 Key Learnings</h2>
+        <div class="learnings-grid">
+            <div class="learning-card">
+                <div class="learning-icon">🔍</div>
+                <div class="learning-title">Fraud Detection</div>
+                <div class="learning-desc">Designed 3 real-world fraud patterns and built detection logic using Python and BigQuery SQL</div>
+            </div>
+            <div class="learning-card">
+                <div class="learning-icon">🔒</div>
+                <div class="learning-title">PII Data Masking</div>
+                <div class="learning-desc">Applied enterprise-grade PII masking using Cloud Data Fusion Wrangler directives on sensitive employee data</div>
+            </div>
+            <div class="learning-card">
+                <div class="learning-icon">✅</div>
+                <div class="learning-title">Data Quality</div>
+                <div class="learning-desc">Built 5 DQ checks with Dead Letter Queue routing — ensuring data integrity before loading to BigQuery</div>
+            </div>
+            <div class="learning-card">
+                <div class="learning-icon">⚡</div>
+                <div class="learning-title">Pipeline Orchestration</div>
+                <div class="learning-desc">Designed Airflow DAG with 5 tasks, daily scheduling, retry logic and email completion alerts</div>
+            </div>
+            <div class="learning-card">
+                <div class="learning-icon">🗄️</div>
+                <div class="learning-title">BigQuery Star Schema</div>
+                <div class="learning-desc">Designed fact and dimension tables — fact_fraud_transactions, dim_customer, dim_channel, dim_date</div>
+            </div>
+            <div class="learning-card">
+                <div class="learning-icon">🌐</div>
+                <div class="learning-title">Full Stack Development</div>
+                <div class="learning-desc">Built this analytics portal using Python Flask, BigQuery API, HTML, CSS and JavaScript</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>GCP Analytics Portal | Data Engineering Portfolio | March 2026</p>
+            <p style="margin-top:8px">
+                <a href="https://github.com/MEGHANAKASU" target="_blank">GitHub — MEGHANAKASU</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+    function toggleTheme() {
+        document.body.classList.toggle("light-mode");
+        localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
+    }
+    if(localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+    </script>
+</body>
+</html>

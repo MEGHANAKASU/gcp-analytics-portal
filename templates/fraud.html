@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Analytics — Schwab Project</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ticker-wrap">
+        <div class="ticker">
+            🚨 CRITICAL: Wire T00197 — $118,962 — Score 0.98 — Velocity Fraud &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            🚨 CRITICAL: Wire T00185 — $65,935 — Score 0.98 — Velocity Fraud &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            ⚠️ HIGH: Geographic Anomaly — NY to CA in 2 hours — Customer C019 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            🚨 CRITICAL: Amount Anomaly — $500 history to $118,962 Wire — Customer C020
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">📊 GCP Analytics Portal</div>
+        <div class="nav-links">
+            <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/fraud" class="nav-link active">🔍 Fraud Analytics <span class="nav-badge" id="alert-badge">!</span></a>
+            <a href="/employees" class="nav-link">👥 HR Analytics</a>
+            <a href="/pipeline" class="nav-link">⚙️ Pipeline Status</a><a href="/about" class="nav-link">👤 About</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>🔍 Schwab Fraud Analytics</h1>
+        <p>Real-time fraud detection — Python + BigQuery + Tableau + Airflow DAG</p>
+    </div>
+
+    <div class="container">
+        <div class="kpi-grid">
+            <div class="kpi-card kpi-fraud"><div class="kpi-value" id="total-tx">...</div><div class="kpi-label">Total Transactions</div></div>
+            <div class="kpi-card kpi-warning"><div class="kpi-value" id="flagged-tx">...</div><div class="kpi-label">Flagged Transactions</div></div>
+            <div class="kpi-card kpi-fraud"><div class="kpi-value" id="total-amount">...</div><div class="kpi-label">Total Fraud Amount</div></div>
+            <div class="kpi-card kpi-warning"><div class="kpi-value" id="critical-risk">...</div><div class="kpi-label">Critical Risk</div></div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-title">💰 Flagged Amount by Channel</div>
+                <div class="bar-chart" id="channel-chart"><div class="loading">Loading...</div></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">⚠️ Transactions by Risk Level</div>
+                <div class="bar-chart" id="risk-chart"><div class="loading">Loading...</div></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">🎯 Velocity Flag Distribution</div>
+                <div class="bar-chart" id="pattern-chart"><div class="loading">Loading...</div></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">ℹ️ Pipeline Info</div>
+                <div style="padding:12px">
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">DQ Checks</span><span class="pipeline-stat-value">5 checks</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">DLQ Records</span><span class="pipeline-stat-value">10 duplicates caught</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Star Schema Tables</span><span class="pipeline-stat-value">4 tables</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Airflow DAG Tasks</span><span class="pipeline-stat-value">5 tasks — daily 6AM</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Fraud Patterns</span><span class="pipeline-stat-value">Velocity, Geographic, Amount</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">GitHub</span><span class="pipeline-stat-value"><a href="https://github.com/MEGHANAKASU/schwab-fraud-analytics-pipeline" target="_blank" style="color:#2e75b6">View Repo →</a></span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-title clearfix">
+                🚨 Top Flagged Transactions by Fraud Score
+                <button class="export-btn" onclick="exportCSV()">📤 Export CSV</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" class="search-input" id="search-input" placeholder="🔍 Search by Transaction ID, Customer ID, Channel or Risk Level..." oninput="filterTable()">
+                <select class="search-input" id="channel-filter" onchange="filterTable()" style="max-width:160px">
+                    <option value="">All Channels</option>
+                    <option value="Wire">Wire</option>
+                    <option value="ACH">ACH</option>
+                    <option value="Login">Login</option>
+                    <option value="Trading">Trading</option>
+                </select>
+                <select class="search-input" id="risk-filter" onchange="filterTable()" style="max-width:160px">
+                    <option value="">All Risk Levels</option>
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Transaction ID ↕</th>
+                        <th onclick="sortTable(1)">Customer ID ↕</th>
+                        <th onclick="sortTable(2)">Amount ↕</th>
+                        <th>Channel</th>
+                        <th onclick="sortTable(4)">Fraud Score ↕</th>
+                        <th>Risk Level</th>
+                        <th>Velocity Flag</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="fraud-tbody">
+                    <tr><td colspan="8" class="loading">Loading data from BigQuery...</td></tr>
+                </tbody>
+            </table>
+            <div id="row-count" style="padding:12px;color:#666;font-size:13px"></div>
+        </div>
+
+        <div class="footer"><p>Schwab Fraud Analytics | GCP Analytics Portal | March 2026</p></div>
+    </div>
+
+    <script>
+    let allData = [];
+
+    function toggleTheme() {
+        document.body.classList.toggle("light-mode");
+        localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
+    }
+    if(localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+
+    fetch('/api/fraud/kpis').then(r=>r.json()).then(data=>{
+        document.getElementById('total-tx').textContent = data.total_transactions;
+        document.getElementById('flagged-tx').textContent = data.flagged_transactions;
+        document.getElementById('total-amount').textContent = data.total_fraud_amount;
+        document.getElementById('critical-risk').textContent = data.critical_risk;
+        var badges = document.querySelectorAll('#alert-badge'); badges.forEach(b => b.textContent = data.critical_risk);
+    });
+
+    fetch('/api/fraud/by_channel').then(r=>r.json()).then(data=>{
+        const max = Math.max(...data.map(d=>d.total_amount));
+        document.getElementById('channel-chart').innerHTML = data.map(d=>`
+            <div class="bar-item">
+                <div class="bar-label">${d.channel}</div>
+                <div class="bar-track"><div class="bar-fill bar-fraud" style="width:${(d.total_amount/max*100).toFixed(0)}%">$${(d.total_amount/1000000).toFixed(1)}M</div></div>
+            </div>`).join('');
+    });
+
+    fetch('/api/fraud/by_risk').then(r=>r.json()).then(data=>{
+        const max = Math.max(...data.map(d=>d.count));
+        const colors = {Critical:'bar-fraud',High:'bar-warning',Medium:'bar-warning',Low:'bar-success',Unknown:'bar-employee'};
+        document.getElementById('risk-chart').innerHTML = data.map(d=>`
+            <div class="bar-item">
+                <div class="bar-label">${d.risk_level}</div>
+                <div class="bar-track"><div class="bar-fill ${colors[d.risk_level]||'bar-employee'}" style="width:${(d.count/max*100).toFixed(0)}%">${d.count}</div></div>
+            </div>`).join('');
+    });
+
+    fetch('/api/fraud/by_pattern').then(r=>r.json()).then(data=>{
+        const max = Math.max(...data.map(d=>d.count));
+        document.getElementById('pattern-chart').innerHTML = data.map(d=>`
+            <div class="bar-item">
+                <div class="bar-label" style="width:120px">${d.pattern}</div>
+                <div class="bar-track"><div class="bar-fill bar-employee" style="width:${(d.count/max*100).toFixed(0)}%">${d.count}</div></div>
+            </div>`).join('');
+    });
+
+    fetch('/api/fraud/recent').then(r=>r.json()).then(data=>{
+        allData = data;
+        renderTable(data);
+    });
+
+    function renderTable(data) {
+        const rc = {Critical:'badge-critical',High:'badge-high',Medium:'badge-medium',Low:'badge-low',Unknown:'badge-unknown'};
+        document.getElementById('fraud-tbody').innerHTML = data.length ? data.map(d=>`
+            <tr>
+                <td>${d.transaction_id}</td><td>${d.customer_id}</td><td>${d.amount}</td>
+                <td>${d.channel}</td><td><strong>${d.fraud_score}</strong></td>
+                <td><span class="badge ${rc[d.risk_level]||''}">${d.risk_level}</span></td>
+                <td>${d.pattern}</td><td>${d.date}</td>
+            </tr>`).join('') : '<tr><td colspan="8" class="loading">No records found</td></tr>';
+        document.getElementById('row-count').textContent = `Showing ${data.length} records`;
+    }
+
+    function filterTable() {
+        const search = document.getElementById('search-input').value.toLowerCase();
+        const channel = document.getElementById('channel-filter').value;
+        const risk = document.getElementById('risk-filter').value;
+        renderTable(allData.filter(d =>
+            (!search || d.transaction_id.toLowerCase().includes(search) || d.customer_id.toLowerCase().includes(search) || d.channel.toLowerCase().includes(search) || d.risk_level.toLowerCase().includes(search)) &&
+            (!channel || d.channel === channel) &&
+            (!risk || d.risk_level === risk)
+        ));
+    }
+
+    function exportCSV() {
+        const headers = ['Transaction ID','Customer ID','Amount','Channel','Fraud Score','Risk Level','Pattern','Date'];
+        const rows = allData.map(d => [d.transaction_id,d.customer_id,d.amount,d.channel,d.fraud_score,d.risk_level,d.pattern,d.date]);
+        const csv = [headers,...rows].map(r=>r.join(',')).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+        a.download = 'fraud_transactions.csv';
+        a.click();
+    }
+
+    function sortTable(col) {
+        const keys = ['transaction_id','customer_id','amount','channel','fraud_score','risk_level','pattern','date'];
+        allData.sort((a,b) => a[keys[col]] > b[keys[col]] ? -1 : 1);
+        renderTable(allData);
+    }
+    </script>
+</body>
+</html>

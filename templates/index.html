@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCP Analytics Portal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ticker-wrap">
+        <div class="ticker">
+            🚨 CRITICAL ALERT: Wire transfer T00197 — $118,962 — Fraud Score 0.98 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            ⚠️ HIGH RISK: Velocity Fraud detected — Customer C008 — 3 transactions in 10 mins &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            🚨 CRITICAL ALERT: Geographic Anomaly — Customer C019 — NY to CA in 2 hours &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            ⚠️ ALERT: Amount Anomaly — Customer C020 — $500 history to $118,962 Wire &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            ✅ Pipeline Status: Both pipelines healthy — Last run: Today
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">📊 GCP Analytics Portal</div>
+        <div class="nav-links">
+            <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+            <a href="/" class="nav-link active">Home</a>
+            <a href="/fraud" class="nav-link">🔍 Fraud Analytics <span class="nav-badge" id="alert-badge">!</span></a>
+            <a href="/employees" class="nav-link">👥 HR Analytics</a>
+            <a href="/pipeline" class="nav-link">⚙️ Pipeline Status</a><a href="/about" class="nav-link">👤 About</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>GCP Analytics Portal</h1>
+            <p class="hero-subtitle">End-to-End Data Engineering Projects on Google Cloud Platform</p>
+            <div class="hero-badges">
+                <span class="hero-badge">🐍 Python</span>
+                <span class="hero-badge">☁️ GCP</span>
+                <span class="hero-badge">🗄️ BigQuery</span>
+                <span class="hero-badge">🔧 Data Fusion</span>
+                <span class="hero-badge">📊 Tableau</span>
+                <span class="hero-badge">📈 Looker Studio</span>
+                <span class="hero-badge">⚡ Airflow</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="live-stats-bar">
+        <div class="live-stat">
+            <span class="live-num" data-target="201">0</span>
+            <span class="live-label">Total Transactions</span>
+        </div>
+        <div class="live-stat-divider"></div>
+        <div class="live-stat">
+            <span class="live-num" data-target="26">0</span>
+            <span class="live-label">Flagged Today</span>
+        </div>
+        <div class="live-stat-divider"></div>
+        <div class="live-stat">
+            <span class="live-num" data-target="200">0</span>
+            <span class="live-label">Employees</span>
+        </div>
+        <div class="live-stat-divider"></div>
+        <div class="live-stat">
+            <span class="live-num" data-target="5">0</span>
+            <span class="live-label">PII Fields Masked</span>
+        </div>
+        <div class="live-stat-divider"></div>
+        <div class="live-stat">
+            <span class="live-num" data-target="2">0</span>
+            <span class="live-label">Pipelines Healthy</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">📁 Projects</h2>
+        <div class="cards-grid">
+            <div class="project-card fraud-card">
+                <div class="card-icon">🔍</div>
+                <h3>Schwab Fraud Analytics</h3>
+                <p>Real-time fraud detection pipeline with 3 fraud patterns — Velocity Fraud, Geographic Anomaly and Amount Anomaly — 5 DQ checks, Dead Letter Queue, BigQuery Star Schema and Tableau KPI dashboard.</p>
+                <div class="card-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">BigQuery</span>
+                    <span class="tag">Tableau</span>
+                    <span class="tag">Airflow</span>
+                    <span class="tag">DQ Checks</span>
+                </div>
+                <div class="card-stats">
+                    <div class="stat"><span class="stat-num">201</span><span class="stat-label">Transactions</span></div>
+                    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Fraud Patterns</span></div>
+                    <div class="stat"><span class="stat-num">5</span><span class="stat-label">DQ Checks</span></div>
+                </div>
+                <a href="/fraud" class="card-btn fraud-btn">View Dashboard →</a>
+            </div>
+
+            <div class="project-card employee-card">
+                <div class="card-icon">👥</div>
+                <h3>Employee ETL Masking</h3>
+                <p>PII data masking pipeline using Cloud Data Fusion Wrangler — masks SSN (last 4 visible), email (last 4 visible), phone (last 2 visible), salary (last 2 visible) and date of birth (fully masked).</p>
+                <div class="card-tags">
+                    <span class="tag">Data Fusion</span>
+                    <span class="tag">GCS</span>
+                    <span class="tag">Wrangler</span>
+                    <span class="tag">Looker Studio</span>
+                    <span class="tag">PII</span>
+                </div>
+                <div class="card-stats">
+                    <div class="stat"><span class="stat-num">200</span><span class="stat-label">Employees</span></div>
+                    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Fields Masked</span></div>
+                    <div class="stat"><span class="stat-num">7</span><span class="stat-label">Departments</span></div>
+                </div>
+                <a href="/employees" class="card-btn employee-btn">View Dashboard →</a>
+            </div>
+
+            <div class="project-card pipeline-card">
+                <div class="card-icon">⚙️</div>
+                <h3>Pipeline Status Monitor</h3>
+                <p>Real-time monitoring of both ETL pipelines — DQ check results, record counts, pipeline health status, Airflow DAG task tracking and masking validation checks.</p>
+                <div class="card-tags">
+                    <span class="tag">Monitoring</span>
+                    <span class="tag">DQ Checks</span>
+                    <span class="tag">BigQuery</span>
+                    <span class="tag">Airflow</span>
+                    <span class="tag">GCP</span>
+                </div>
+                <div class="card-stats">
+                    <div class="stat"><span class="stat-num">2</span><span class="stat-label">Pipelines</span></div>
+                    <div class="stat"><span class="stat-num">10</span><span class="stat-label">DQ Checks</span></div>
+                    <div class="stat"><span class="stat-num">✅</span><span class="stat-label">All Healthy</span></div>
+                </div>
+                <a href="/pipeline" class="card-btn pipeline-btn">View Status →</a>
+            </div>
+        </div>
+
+        <h2 class="section-title">🏗️ Architecture Overview</h2>
+        <div class="arch-grid">
+            <div class="arch-item"><div class="arch-icon">🐍</div><div class="arch-label">Python + Faker</div><div class="arch-desc">Data Generation</div></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-item"><div class="arch-icon">☁️</div><div class="arch-label">GCS</div><div class="arch-desc">Data Lake</div></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-item"><div class="arch-icon">🔧</div><div class="arch-label">Dataflow / Data Fusion</div><div class="arch-desc">Transform + Mask</div></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-item"><div class="arch-icon">🗄️</div><div class="arch-label">BigQuery</div><div class="arch-desc">Data Warehouse</div></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-item"><div class="arch-icon">📊</div><div class="arch-label">Tableau / Looker</div><div class="arch-desc">Visualization</div></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-item"><div class="arch-icon">⚡</div><div class="arch-label">Airflow / Composer</div><div class="arch-desc">Orchestration</div></div>
+        </div>
+
+        <h2 class="section-title">🛠️ Tech Stack</h2>
+        <div class="tech-grid">
+            <div class="tech-item"><span class="tech-icon">🐍</span><span class="tech-name">Python 3.14</span></div>
+            <div class="tech-item"><span class="tech-icon">🗄️</span><span class="tech-name">BigQuery</span></div>
+            <div class="tech-item"><span class="tech-icon">☁️</span><span class="tech-name">Google Cloud Storage</span></div>
+            <div class="tech-item"><span class="tech-icon">🔧</span><span class="tech-name">Cloud Data Fusion</span></div>
+            <div class="tech-item"><span class="tech-icon">⚡</span><span class="tech-name">Apache Airflow</span></div>
+            <div class="tech-item"><span class="tech-icon">📊</span><span class="tech-name">Tableau Public</span></div>
+            <div class="tech-item"><span class="tech-icon">📈</span><span class="tech-name">Looker Studio</span></div>
+            <div class="tech-item"><span class="tech-icon">🌐</span><span class="tech-name">Flask</span></div>
+            <div class="tech-item"><span class="tech-icon">🐼</span><span class="tech-name">Pandas</span></div>
+            <div class="tech-item"><span class="tech-icon">🐙</span><span class="tech-name">GitHub</span></div>
+        </div>
+
+        <h2 class="section-title">🐙 GitHub Repositories</h2>
+        <div class="github-grid">
+            <a href="https://github.com/MEGHANAKASU/schwab-fraud-analytics-pipeline" target="_blank" class="github-card">
+                <div class="github-icon">🔍</div>
+                <div class="github-info">
+                    <div class="github-name">schwab-fraud-analytics-pipeline</div>
+                    <div class="github-desc">ETL pipeline with fraud patterns, DQ checks, BigQuery Star Schema and Airflow DAG</div>
+                </div>
+                <div class="github-arrow">→</div>
+            </a>
+            <a href="https://github.com/MEGHANAKASU/employee-etl-masking-pipeline" target="_blank" class="github-card">
+                <div class="github-icon">👥</div>
+                <div class="github-info">
+                    <div class="github-name">employee-etl-masking-pipeline</div>
+                    <div class="github-desc">PII masking pipeline using Cloud Data Fusion Wrangler and Looker Studio</div>
+                </div>
+                <div class="github-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>GCP Analytics Portal | Data Engineering Portfolio | March 2026</p>
+            <p style="margin-top:8px;font-size:12px">Python • BigQuery • Cloud Data Fusion • GCS • Airflow • Tableau • Looker Studio • Flask</p>
+        </div>
+    </div>
+
+    <script>
+function toggleTheme() {
+    document.body.classList.toggle("light-mode");
+    localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
+}
+if(localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+
+function animateCounter(el) {
+    const target = parseInt(el.getAttribute("data-target"));
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+        current += step;
+        if(current >= target) { current = target; clearInterval(timer); }
+        el.textContent = current;
+    }, 20);
+}
+
+setTimeout(() => {
+    document.querySelectorAll(".live-num").forEach(el => animateCounter(el));
+}, 500);
+
+fetch('/api/fraud/kpis').then(r=>r.json()).then(data=>{
+    document.querySelectorAll('#alert-badge').forEach(b => b.textContent = data.critical_risk);
+}).catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Analytics — Employee ETL Project</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ticker-wrap">
+        <div class="ticker">
+            ✅ Employee ETL Pipeline — Status: Healthy &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            🔒 PII Masking Active — SSN, Email, Phone, Salary, DOB masked &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            👥 200 Employees loaded — 136 Active — 40 Inactive — 24 On Leave &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            🔧 Cloud Data Fusion — Wrangler — 7 masking directives applied
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">📊 GCP Analytics Portal</div>
+        <div class="nav-links">
+            <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/fraud" class="nav-link">🔍 Fraud Analytics <span class="nav-badge" id="alert-badge">!</span></a>
+            <a href="/employees" class="nav-link active">👥 HR Analytics</a>
+            <a href="/pipeline" class="nav-link">⚙️ Pipeline Status</a><a href="/about" class="nav-link">👤 About</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>👥 Employee HR Analytics</h1>
+        <p>PII masked employee data — Cloud Data Fusion + GCS + Wrangler + BigQuery + Looker Studio</p>
+    </div>
+
+    <div class="container">
+        <div class="kpi-grid">
+            <div class="kpi-card kpi-employee"><div class="kpi-value" id="total-emp">...</div><div class="kpi-label">Total Employees</div></div>
+            <div class="kpi-card kpi-success"><div class="kpi-value" id="active-emp">...</div><div class="kpi-label">Active Employees</div></div>
+            <div class="kpi-card kpi-warning"><div class="kpi-value" id="inactive-emp">...</div><div class="kpi-label">Inactive</div></div>
+            <div class="kpi-card kpi-employee"><div class="kpi-value" id="leave-emp">...</div><div class="kpi-label">On Leave</div></div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-title">🏢 Employees by Department</div>
+                <div class="bar-chart" id="dept-chart"><div class="loading">Loading...</div></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">⭐ Performance Ratings</div>
+                <div class="bar-chart" id="perf-chart"><div class="loading">Loading...</div></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">🔒 PII Masking Applied</div>
+                <div style="padding:12px">
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">SSN</span><span class="pipeline-stat-value">xxxxxxx#### (last 4 visible)</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Email</span><span class="pipeline-stat-value">xxxxxx#### (last 4 visible)</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Phone</span><span class="pipeline-stat-value">xxxxxxxxxxxxxx## (last 2 visible)</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Salary</span><span class="pipeline-stat-value">xxxxxx## (last 2 visible)</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Date of Birth</span><span class="pipeline-stat-value">####-##-## (fully masked)</span></div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">ℹ️ Pipeline Info</div>
+                <div style="padding:12px">
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">ETL Tool</span><span class="pipeline-stat-value">Cloud Data Fusion</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Data Lake</span><span class="pipeline-stat-value">Google Cloud Storage</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Transform</span><span class="pipeline-stat-value">Wrangler — 7 directives</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">Visualization</span><span class="pipeline-stat-value">Looker Studio</span></div>
+                    <div class="pipeline-stat"><span class="pipeline-stat-label">GitHub</span><span class="pipeline-stat-value"><a href="https://github.com/MEGHANAKASU/employee-etl-masking-pipeline" target="_blank" style="color:#2e75b6">View Repo →</a></span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-title clearfix">
+                👤 Employee Records — PII Masked
+                <button class="export-btn" onclick="exportCSV()">📤 Export CSV</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" class="search-input" id="search-input" placeholder="🔍 Search by name, department, location or job title..." oninput="filterTable()">
+                <select class="search-input" id="status-filter" onchange="filterTable()" style="max-width:160px">
+                    <option value="">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                    <option value="On Leave">On Leave</option>
+                </select>
+                <select class="search-input" id="dept-filter" onchange="filterTable()" style="max-width:160px">
+                    <option value="">All Departments</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Finance">Finance</option>
+                    <option value="HR">HR</option>
+                    <option value="Legal">Legal</option>
+                    <option value="Operations">Operations</option>
+                </select>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th onclick="sortTable(1)">Name ↕</th>
+                        <th>Department</th>
+                        <th>Job Title</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Performance</th>
+                        <th>SSN (Masked)</th>
+                        <th>Salary (Masked)</th>
+                    </tr>
+                </thead>
+                <tbody id="emp-tbody">
+                    <tr><td colspan="9" class="loading">Loading data from BigQuery...</td></tr>
+                </tbody>
+            </table>
+            <div id="row-count" style="padding:12px;color:#666;font-size:13px"></div>
+        </div>
+
+        <div class="footer"><p>Employee ETL Masking Pipeline | GCP Analytics Portal | March 2026</p></div>
+    </div>
+
+    <script>
+    let allData = [];
+
+    function toggleTheme() {
+        document.body.classList.toggle("light-mode");
+        localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
+    }
+    if(localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+
+    fetch('/api/fraud/kpis').then(r=>r.json()).then(data=>{
+        var badges = document.querySelectorAll('#alert-badge'); badges.forEach(b => b.textContent = data.critical_risk);
+    }).catch(()=>{});
+
+    fetch('/api/employees/kpis').then(r=>r.json()).then(data=>{
+        document.getElementById('total-emp').textContent = data.total_employees;
+        document.getElementById('active-emp').textContent = data.active_employees;
+        document.getElementById('inactive-emp').textContent = data.inactive_employees;
+        document.getElementById('leave-emp').textContent = data.on_leave;
+    });
+
+    fetch('/api/employees/by_department').then(r=>r.json()).then(data=>{
+        const max = Math.max(...data.map(d=>d.count));
+        document.getElementById('dept-chart').innerHTML = data.map(d=>`
+            <div class="bar-item">
+                <div class="bar-label">${d.department}</div>
+                <div class="bar-track"><div class="bar-fill bar-employee" style="width:${(d.count/max*100).toFixed(0)}%">${d.count}</div></div>
+            </div>`).join('');
+    });
+
+    fetch('/api/employees/by_performance').then(r=>r.json()).then(data=>{
+        const max = Math.max(...data.map(d=>d.count));
+        const colors = {'Outstanding':'bar-success','Exceeds Expectations':'bar-employee','Meets Expectations':'bar-warning','Below Expectations':'bar-fraud'};
+        document.getElementById('perf-chart').innerHTML = data.map(d=>`
+            <div class="bar-item">
+                <div class="bar-label" style="width:120px">${d.rating}</div>
+                <div class="bar-track"><div class="bar-fill ${colors[d.rating]||'bar-employee'}" style="width:${(d.count/max*100).toFixed(0)}%">${d.count}</div></div>
+            </div>`).join('');
+    });
+
+    fetch('/api/employees/recent').then(r=>r.json()).then(data=>{
+        allData = data;
+        renderTable(data);
+    });
+
+    function renderTable(data) {
+        const sc = {'Active':'badge-active','Inactive':'badge-inactive','On Leave':'badge-leave'};
+        document.getElementById('emp-tbody').innerHTML = data.length ? data.map(d=>`
+            <tr>
+                <td>${d.employee_id}</td><td>${d.name}</td><td>${d.department}</td>
+                <td>${d.job_title}</td><td>${d.location}</td>
+                <td><span class="badge ${sc[d.status]||''}">${d.status}</span></td>
+                <td>${d.performance}</td>
+                <td style="font-family:monospace;color:#888;font-size:12px">${d.ssn||'N/A'}</td>
+                <td style="font-family:monospace;color:#888;font-size:12px">${d.salary||'N/A'}</td>
+            </tr>`).join('') : '<tr><td colspan="9" class="loading">No records found</td></tr>';
+        document.getElementById('row-count').textContent = `Showing ${data.length} records`;
+    }
+
+    function filterTable() {
+        const search = document.getElementById('search-input').value.toLowerCase();
+        const status = document.getElementById('status-filter').value;
+        const dept = document.getElementById('dept-filter').value;
+        renderTable(allData.filter(d =>
+            (!search || d.name.toLowerCase().includes(search) || d.department.toLowerCase().includes(search) || d.location.toLowerCase().includes(search) || d.job_title.toLowerCase().includes(search)) &&
+            (!status || d.status === status) &&
+            (!dept || d.department === dept)
+        ));
+    }
+
+    function exportCSV() {
+        const headers = ['Employee ID','Name','Department','Job Title','Location','Status','Performance'];
+        const rows = allData.map(d => [d.employee_id,d.name,d.department,d.job_title,d.location,d.status,d.performance]);
+        const csv = [headers,...rows].map(r=>r.join(',')).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+        a.download = 'employees.csv';
+        a.click();
+    }
+
+    function sortTable(col) {
+        const keys = ['employee_id','name','department','job_title','location','status','performance'];
+        allData.sort((a,b) => a[keys[col]] > b[keys[col]] ? 1 : -1);
+        renderTable(allData);
+    }
+    </script>
+</body>
+</html>

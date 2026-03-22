@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Status Monitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ticker-wrap">
+        <div class="ticker">
+            ✅ Schwab Fraud Pipeline — Status: Healthy — 201 records — Last run: Today &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            ✅ Employee ETL Pipeline — Status: Healthy — 200 records — PII Masked &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            ⚡ Airflow DAG — 5 tasks — Scheduled daily 6AM &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            🔒 DQ Checks — 10 total — All passing — 10 DLQ records caught
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">📊 GCP Analytics Portal</div>
+        <div class="nav-links">
+            <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/fraud" class="nav-link">🔍 Fraud Analytics <span class="nav-badge" id="alert-badge">!</span></a>
+            <a href="/employees" class="nav-link">👥 HR Analytics</a>
+            <a href="/pipeline" class="nav-link active">⚙️ Pipeline Status</a><a href="/about" class="nav-link">👤 About</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>⚙️ Pipeline Status Monitor</h1>
+        <p>Real-time health monitoring for both ETL pipelines</p>
+    </div>
+
+    <div class="container">
+        <div class="kpi-grid">
+            <div class="kpi-card kpi-success"><div class="kpi-value">✅</div><div class="kpi-label">Schwab Pipeline</div></div>
+            <div class="kpi-card kpi-success"><div class="kpi-value">✅</div><div class="kpi-label">Employee Pipeline</div></div>
+            <div class="kpi-card kpi-success"><div class="kpi-value">2/2</div><div class="kpi-label">Pipelines Healthy</div></div>
+            <div class="kpi-card kpi-employee"><div class="kpi-value">10</div><div class="kpi-label">Total DQ Checks</div></div>
+        </div>
+
+        <div class="pipeline-grid" id="pipeline-status">
+            <div class="loading">Loading pipeline status from BigQuery...</div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-title">✅ Schwab DQ Checks — All Passing</div>
+                <div class="bar-chart">
+                    <div class="bar-item"><div class="bar-label">NULL Check</div><div class="bar-track"><div class="bar-fill bar-success" style="width:100%">✅ Pass — 0 failures</div></div></div>
+                    <div class="bar-item"><div class="bar-label">Uniqueness</div><div class="bar-track"><div class="bar-fill bar-success" style="width:100%">✅ Pass — 10 → DLQ</div></div></div>
+                    <div class="bar-item"><div class="bar-label">Range Check</div><div class="bar-track"><div class="bar-fill bar-success" style="width:100%">✅ Pass — 0 failures</div></div></div>
+                    <div class="bar-item"><div class="bar-label">Validity</div><div class="bar-track"><div class="bar-fill bar-success" style="width:100%">✅ Pass — 0 failures</div></div></div>
+                    <div class="bar-item"><div class="bar-label">Freshness</div><div class="bar-track"><div class="bar-fill bar-success" style="width:100%">✅ Pass — volume OK</div></div></div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">🔒 Employee PII Masking — All Applied</div>
+                <div class="bar-chart">
+                    <div class="bar-item"><div class="bar-label">SSN</div><div class="bar-track"><div class="bar-fill bar-employee" style="width:100%">xxxxxxx#### — last 4 visible</div></div></div>
+                    <div class="bar-item"><div class="bar-label">Email</div><div class="bar-track"><div class="bar-fill bar-employee" style="width:100%">xxxxxx#### — last 4 visible</div></div></div>
+                    <div class="bar-item"><div class="bar-label">Phone</div><div class="bar-track"><div class="bar-fill bar-employee" style="width:100%">xxxxxxxxxxxxxx## — last 2</div></div></div>
+                    <div class="bar-item"><div class="bar-label">Salary</div><div class="bar-track"><div class="bar-fill bar-employee" style="width:100%">xxxxxx## — last 2 visible</div></div></div>
+                    <div class="bar-item"><div class="bar-label">DOB</div><div class="bar-track"><div class="bar-fill bar-employee" style="width:100%">####-##-## — fully masked</div></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-title">⚡ Airflow DAG — Schwab Fraud Pipeline — Daily 6AM</div>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Task ID</th><th>Description</th><th>Status</th><th>Schedule</th><th>Retries</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>generate_raw_data</td><td>Generate fraud transactions with 3 fraud patterns</td><td><span class="badge badge-active">✅ Ready</span></td><td>Daily 6AM</td><td>2</td></tr>
+                    <tr><td>run_etl_transform</td><td>5 DQ checks + enrichment + DLQ routing</td><td><span class="badge badge-active">✅ Ready</span></td><td>After generate</td><td>2</td></tr>
+                    <tr><td>load_to_bigquery</td><td>Load clean data into Star Schema</td><td><span class="badge badge-active">✅ Ready</span></td><td>After transform</td><td>2</td></tr>
+                    <tr><td>generate_dq_summary</td><td>DQ report — clean count, DLQ, critical risk</td><td><span class="badge badge-active">✅ Ready</span></td><td>After load</td><td>2</td></tr>
+                    <tr><td>send_completion_alert</td><td>Email team — pipeline complete, check dashboard</td><td><span class="badge badge-active">✅ Ready</span></td><td>After summary</td><td>2</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Pipeline Status Monitor | GCP Analytics Portal | March 2026</p>
+            <p style="margin-top:8px">
+                <a href="https://github.com/MEGHANAKASU/schwab-fraud-analytics-pipeline" target="_blank">Schwab GitHub</a> &nbsp;|&nbsp;
+                <a href="https://github.com/MEGHANAKASU/employee-etl-masking-pipeline" target="_blank">Employee GitHub</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+    function toggleTheme() {
+        document.body.classList.toggle("light-mode");
+        localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
+    }
+    if(localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+
+    fetch('/api/fraud/kpis').then(r=>r.json()).then(data=>{
+        var badges = document.querySelectorAll('#alert-badge'); badges.forEach(b => b.textContent = data.critical_risk);
+    }).catch(()=>{});
+
+    fetch('/api/pipeline/status').then(r=>r.json()).then(data=>{
+        const s = data.schwab;
+        const e = data.employee;
+        document.getElementById('pipeline-status').innerHTML = `
+            <div class="pipeline-card-item" style="border-top:3px solid #c65911">
+                <h3>🔍 ${s.name}</h3>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Status</span><span class="pipeline-stat-value"><span class="badge badge-healthy">${s.status}</span></span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Total Records</span><span class="pipeline-stat-value">${s.total_records}</span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Flagged Records</span><span class="pipeline-stat-value">${s.flagged_records}</span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">DLQ Records</span><span class="pipeline-stat-value">${s.dlq_records}</span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">DQ Checks</span><span class="pipeline-stat-value">${s.dq_checks}</span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Last Run</span><span class="pipeline-stat-value">${s.last_run}</span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Tools</span><span class="pipeline-stat-value" style="font-size:11px">${s.tools}</span></div>
+            </div>
+            <div class="pipeline-card-item" style="border-top:3px solid #2e75b6">
+                <h3>👥 ${e.name}</h3>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Status</span><span class="pipeline-stat-value"><span class="badge badge-healthy">${e.status}</span></span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Total Records</span><span class="pipeline-stat-value">${e.total_records}</span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Active Employees</span><span class="pipeline-stat-value">${e.active_employees}</span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">PII Fields Masked</span><span class="pipeline-stat-value">${e.masked_fields}</span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Last Run</span><span class="pipeline-stat-value">${e.last_run}</span></div>
+                <div class="pipeline-stat"><span class="pipeline-stat-label">Tools</span><span class="pipeline-stat-value" style="font-size:11px">${e.tools}</span></div>
+            </div>`;
+    });
+    </script>
+</body>
+</html>
